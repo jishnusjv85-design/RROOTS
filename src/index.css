@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 26% 96%;
+    --foreground: 220 10% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 10% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 10% 6%;
+    --primary: 18 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 22% 92%;
+    --secondary-foreground: 220 10% 6%;
+    --muted: 214 22% 92%;
+    --muted-foreground: 218 10% 38%;
+    --accent: 214 22% 92%;
+    --accent-foreground: 220 10% 6%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 16% 86%;
+    --input: 216 16% 82%;
+    --ring: 216 100% 50%;
+    --cloud: 216 100% 50%;
+    --cloud-foreground: 0 0% 100%;
+    --chart-1: 18 100% 50%;
+    --chart-2: 216 100% 50%;
+    --chart-3: 220 10% 20%;
+    --chart-4: 200 80% 45%;
+    --chart-5: 30 90% 55%;
+    --radius: 0.375rem;
+    --font-heading: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 10% 6%;
+    --foreground: 214 26% 96%;
+    --card: 220 10% 9%;
+    --card-foreground: 214 26% 96%;
+    --popover: 220 10% 9%;
+    --popover-foreground: 214 26% 96%;
+    --primary: 18 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 8% 16%;
+    --secondary-foreground: 214 26% 96%;
+    --muted: 220 8% 16%;
+    --muted-foreground: 216 12% 68%;
+    --accent: 220 8% 16%;
+    --accent-foreground: 214 26% 96%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 8% 20%;
+    --input: 220 8% 24%;
+    --ring: 216 100% 60%;
+    --cloud: 216 100% 60%;
+    --cloud-foreground: 0 0% 100%;
+    --chart-1: 18 100% 55%;
+    --chart-2: 216 100% 60%;
+    --chart-3: 214 20% 80%;
+    --chart-4: 200 80% 55%;
+    --chart-5: 30 90% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Hero — full-bleed glass-wave hero (Terminal Minimalism)
+   ------------------------------------------------------------------ */
+.hs7-section {
+  --hs7-text: #ffffff;
+  --hs7-cta: #f4f3ed;
+  --hs7-bg-fallback: #0d0e10;
+  --hs7-title-hover: #d3e3f5;
+  --hs7-accent: #ff4d00;
+
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--hs7-bg-fallback);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 clamp(20px, 5cqi, 48px) clamp(56px, 11cqi, 120px);
+  overflow: hidden;
+}
+.hs7-section *,
+.hs7-section *::before,
+.hs7-section *::after {
+  box-sizing: border-box;
+}
+
+.hs7-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  display: block;
+  transform: scale(1.08);
+  transform-origin: center;
+  will-change: transform;
+  animation: hs7-wave 24s ease-in-out infinite;
+}
+
+.hs7-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(13, 14, 16, 0.9) 0%,
+    rgba(13, 14, 16, 0.6) 45%,
+    rgba(13, 14, 16, 0.38) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes hs7-wave {
+  0%   { transform: scale(1.08) translate(0, 0); }
+  25%  { transform: scale(1.11) translate(-1.6%, -1%); }
+  50%  { transform: scale(1.08) translate(1.3%, 0.7%); }
+  75%  { transform: scale(1.11) translate(-0.6%, 1.1%); }
+  100% { transform: scale(1.08) translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs7-bg { animation: none; transform: scale(1.04); }
+}
+
+.hs7-content {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hs7-eyebrow {
+  margin: 0 0 clamp(12px, 1.6cqi, 20px);
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 0.95cqi, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hs7-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--hs7-text);
+  font-size: clamp(2.25rem, min(8.2cqi, 13svh), 6.6rem);
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.hs7-ltr {
+  display: inline-block;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+  cursor: default;
+}
+.hs7-ltr:hover {
+  color: var(--hs7-title-hover);
+  text-shadow: 0 0 22px rgba(211, 227, 245, 0.55);
+}
+
+.hs7-body {
+  margin: clamp(14px, 1.6cqi, 20px) auto 0;
+  max-width: 34rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.95rem, 1.25cqi, 1.0625rem);
+  line-height: 1.55;
+}
+
+.hs7-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(28px, 3.4cqi, 44px);
+  padding: 13px 32px;
+  border: 1px solid var(--hs7-cta);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--hs7-cta);
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.hs7-cta:hover,
+.hs7-cta:focus-visible {
+  background: var(--hs7-accent);
+  border-color: var(--hs7-accent);
+  color: #ffffff;
+  outline: none;
+}
+.hs7-cta:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+@keyframes hs7-rise {
+  from { opacity: 0; transform: translateY(1.4rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hs7-anim .hs7-eyebrow,
+.hs7-anim .hs7-title,
+.hs7-anim .hs7-body,
+.hs7-anim .hs7-cta {
+  opacity: 0;
+  animation: hs7-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.hs7-anim .hs7-eyebrow { animation-delay: 0s; }
+.hs7-anim .hs7-title   { animation-delay: 0.08s; }
+.hs7-anim .hs7-body    { animation-delay: 0.2s; }
+.hs7-anim .hs7-cta     { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs7-anim .hs7-eyebrow,
+  .hs7-anim .hs7-title,
+  .hs7-anim .hs7-body,
+  .hs7-anim .hs7-cta {
+    opacity: 1;
+    animation: none;
+  }
+}
